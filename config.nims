@@ -19,7 +19,6 @@ proc addDependencyPath(envName, siblingName: string) =
   if dirExists(root / "src"):
     switch("path", root / "src")
 
-addDependencyPath("SHM_QUEUE_SRC", "nim-shm-queue")
 addDependencyPath("SHM_GSET_SRC", "nim-shm-gset")
 addDependencyPath("STACKABLE_HOOKS_SRC", "nim-stackable-hooks")
 # reprobuild's full DSL imports `clispec/[model, dsl, config_check]`, so the
