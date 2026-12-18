@@ -11,13 +11,20 @@ if dirExists(libsRoot):
     if kind == pcDir and dirExists(path / "src"):
       switch("path", path / "src")
 
+# Sibling first, then the variable, as reprobuild's own config.nims resolves
+# them: the `../<sibling>` checkout's `src/`, else `$<envName>`, which names the
+# package's `src/` directory itself (the reprobuild dev shell exports it that
+# way, e.g. `CLI_SPEC_SRC=<nim-cli-spec>/src`). A variable that names the
+# checkout root instead is accepted too.
 proc addDependencyPath(envName, siblingName: string) =
-  let root = block:
-    let configured = getEnv(envName)
-    if configured.len > 0: configured
-    else: ".." / siblingName
-  if dirExists(root / "src"):
-    switch("path", root / "src")
+  let sibling = ".." / siblingName / "src"
+  let configured = getEnv(envName)
+  if dirExists(sibling):
+    switch("path", sibling)
+  elif configured.len > 0 and dirExists(configured / "src"):
+    switch("path", configured / "src")
+  elif configured.len > 0 and dirExists(configured):
+    switch("path", configured)
 
 addDependencyPath("SHM_GSET_SRC", "nim-shm-gset")
 addDependencyPath("STACKABLE_HOOKS_SRC", "nim-stackable-hooks")

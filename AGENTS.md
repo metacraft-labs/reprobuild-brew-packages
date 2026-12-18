@@ -17,7 +17,11 @@ and each package to exactly one token; `just test` enforces it.
   `repro.nim`; never edit it by hand.
 - `tests/` -- the catalog's checks and the nimcache-locality check.
 - `config.nims` -- finds the sibling `../reprobuild` (or `REPROBUILD_SRC`) and
-  `../reprobuild-packages` (or `REPROBUILD_PACKAGES_ROOT`) checkouts.
+  `../reprobuild-packages` (or `REPROBUILD_PACKAGES_ROOT`) checkouts, and
+  `../nim-cli-spec`, `../nim-shm-gset` and `../nim-stackable-hooks` (else the
+  reprobuild dev shell's `CLI_SPEC_SRC`, `SHM_GSET_SRC`, `STACKABLE_HOOKS_SRC`).
+  `repro.nim` also imports the `codex` interface from the sibling
+  `../reprobuild-llm-agent-packages` checkout.
 
 ## Commands
 
