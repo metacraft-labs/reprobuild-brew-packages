@@ -1,8 +1,7 @@
 ## The Homebrew contribution catalog: which Homebrew cask or formula installs
 ## each canonical Reprobuild package.
 ##
-## These are BRIDGE records (reprobuild-pm spec Provisioning-Contributions.md,
-## "Homebrew bridge records"). While a host still installs macOS applications
+## These are BRIDGE records. While a host still installs macOS applications
 ## through Homebrew, a Nix consumer needs the token that installs a canonical
 ## package, and an equivalence report needs the canonical package a Brewfile
 ## token installs. The reprobuild flake's `reprobuild.lib.brewRealizationOf`
