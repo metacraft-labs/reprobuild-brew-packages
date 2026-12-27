@@ -1,20 +1,19 @@
 # THE MCL STANDARD HOOK SET (`mcl-standard-hooks`), portable committed form,
 # COMPLETE.
 #
-# Required by name in
-# metacraft-dev-guidelines/policies/repo-requirements.md §4: "a repo opts in by
-# naming the set, not by enumerating hooks". §4.1 gives two adoption forms and
-# says which one is ours: a repo that consumes the devops-modules flake imports
-# `nixos-modules.modules.flake.git-hooks`; anything else -- and every Windows
-# developer -- copies the block from devops-modules'
+# Every repository must adopt the set whole, by its name, rather than choosing
+# hooks one by one, in one of two forms. A repo that consumes the devops-modules
+# flake imports `nixos-modules.modules.flake.git-hooks`; anything else -- and
+# every Windows developer -- copies the block from devops-modules'
 # `git-hooks/mcl-standard-hooks.yaml` into a committed
-# `.pre-commit-config.yaml` and pins `rev:` to a devops-modules sha.
+# `.pre-commit-config.yaml` and pins `rev:` to a devops-modules sha. This repo
+# uses the second form.
 #
-# THIS REPO HAS NO `flake.nix`, AND THAT IS NOT THE DEFECT. §4.1: "A repo that
-# is deliberately flake-free for Windows support is not defective; its fix is a
-# committed config, not a new flake." The defect was having no hooks at all -- a
-# `/nix/store` symlink produces nothing on Windows and nothing outside the
-# devShell, and this repo did not even have one of those.
+# THIS REPO HAS NO `flake.nix`, AND THAT IS NOT THE DEFECT. Staying without a
+# flake keeps it usable on Windows, so its hooks come from this committed file
+# rather than from a flake added for them. The defect was having no hooks at
+# all -- a `/nix/store` symlink produces nothing on Windows and nothing outside
+# the devShell, and this repo did not even have one of those.
 #
 # Install:  prek install --install-hooks     (or: pre-commit install)
 # Run:      prek run --all-files
@@ -90,10 +89,10 @@ repos:
         language: system
         types: [text]
 
-  # --- This repository's own checks (repo-requirements.md §4.2 and §10). ----
+  # --- This repository's own checks: its license file and `just lint`. ----
   - repo: local
     hooks:
-      # A license file must exist in the root (§10.4). Runs on every commit,
+      # A license file must exist in the root. Runs on every commit,
       # whatever it touches, because deleting LICENSE is the change it guards.
       - id: check-license
         name: check-license
@@ -102,7 +101,7 @@ repos:
         pass_filenames: false
         always_run: true
 
-      # The repository's `just lint` (§4.2): the license check and a type check
+      # The repository's `just lint`: the license check and a type check
       # of the catalog against the interfaces it imports.
       - id: lint
         name: just lint

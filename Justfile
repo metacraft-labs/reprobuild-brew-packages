@@ -1,4 +1,5 @@
-# The standard recipes (metacraft-dev-guidelines repo-requirements.md §3).
+# The standard recipes: build, test, lint and format, with the short aliases
+# t and fmt.
 # Every recipe runs in an environment that provides nim, just and prek: the
 # reprobuild dev shell (`nix develop ../reprobuild`) on Linux and macOS, or
 # reprobuild's `env.ps1` on Windows.
@@ -16,7 +17,7 @@ test:
   nim c -r --hints:off --warnings:off --out:build/test-nimcache-locality tests/test_nimcache_is_worktree_local.nim
   nim c -r --hints:off --warnings:off --nimcache:build/nimcache-brew-catalog --out:build/test-brew-catalog tests/test_brew_catalog.nim
 
-# The license check (repo-requirements.md §10) and the build. The formatting
+# The license check and the build. The formatting
 # and committed-binary checks are the pre-commit hooks (`prek run --all-files`),
 # which run this recipe as their `lint` hook.
 lint: check-license build
